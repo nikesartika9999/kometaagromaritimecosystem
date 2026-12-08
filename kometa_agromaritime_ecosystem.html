@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOMETA — Ekosistem Agromaritim Terintegrasi | Strategic Overview</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        agro: {
+                            DEFAULT: '#065F46',
+                            light: '#ECFDF5',
+                            border: '#A7F3D0',
+                            accent: '#059669'
+                        },
+                        maritime: {
+                            DEFAULT: '#0E7490',
+                            light: '#ECFEFF',
+                            border: '#A5F3FC',
+                            accent: '#0284C7'
+                        },
+                        capital: {
+                            DEFAULT: '#B45309',
+                            light: '#FFFBEB',
+                            border: '#FDE68A'
+                        }
+                    },
+                    boxShadow: {
+                        'executive': '0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.03)',
+                        'elevated': '0 20px 35px -15px rgba(15, 23, 42, 0.07), 0 4px 12px -4px rgba(15, 23, 42, 0.03)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0F172A;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        /* Subtle Topographic & Nautical Architectural Grid */
+        .agromaritime-canvas {
+            background-color: #FFFFFF;
+            background-image: 
+                radial-gradient(circle at 12% 18%, rgba(6, 95, 70, 0.045) 0%, transparent 42%),
+                radial-gradient(circle at 88% 22%, rgba(14, 116, 144, 0.05) 0%, transparent 45%),
+                linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        }
+        .exec-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .exec-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 35px -15px rgba(15, 23, 42, 0.08);
+            border-color: #CBD5E1;
+        }
+        .sector-tab-active {
+            background-color: #0F172A;
+            color: #FFFFFF;
+            border-color: #0F172A;
+            box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.25);
+        }
+        .sector-tab-inactive {
+            background-color: #FFFFFF;
+            color: #334155;
+            border-color: #E2E8F0;
+        }
+        .sector-tab-inactive:hover {
+            background-color: #F8FAFC;
+            border-color: #CBD5E1;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #FFFFFF !important; }
+            section { break-inside: avoid; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 selection:bg-emerald-100 selection:text-emerald-950">
+
+    <!-- STICKY EXECUTIVE NAVIGATION -->
+    <header class="sticky top-0 z-50 glass-header border-b border-slate-200/80 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Identity: KOMETA Agromaritim -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 shadow-executive flex items-center justify-center relative overflow-hidden group-hover:border-slate-300 transition-all">
+                        <!-- Custom Agromaritime Horizon Emblem SVG -->
+                        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                            <!-- Agro Leaf / Land Arc -->
+                            <path d="M5 15C5 9.477 9.477 5 15 5H25C25 10.523 20.523 15 15 15H5Z" fill="#065F46"/>
+                            <!-- Maritime Wave Arc -->
+                            <path d="M7 21.5C10.5 19.5 13.5 23.5 17 21.5C20.5 19.5 23.5 22.5 27 20.5V24.5C23.5 26.5 20.5 23.5 17 25.5C13.5 27.5 10.5 23.5 7 25.5V21.5Z" fill="#0E7490"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 leading-none">KOMETA</span>
+                            <span class="hidden sm:inline-block text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">2026</span>
+                        </div>
+                        <span class="text-[11px] font-bold tracking-[0.14em] uppercase bg-gradient-to-r from-emerald-800 to-cyan-700 bg-clip-text text-transparent block mt-1" data-i18n="brand_sub">
+                            Ekosistem Agromaritim
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-7 text-[13px] font-semibold text-slate-600">
+                    <a href="#proposition" class="hover:text-slate-950 transition-colors" data-i18n="nav_prop">Proposisi</a>
+                    <a href="#architecture" class="hover:text-slate-950 transition-colors" data-i18n="nav_arch">Arsitektur Agromaritim</a>
+                    <a href="#sectors" class="hover:text-slate-950 transition-colors" data-i18n="nav_sec">4 Sektor</a>
+                    <a href="#platforms" class="hover:text-slate-950 transition-colors" data-i18n="nav_cap">KOMETA Mart & Platform</a>
+                    <a href="#operating-model" class="hover:text-slate-950 transition-colors" data-i18n="nav_op">Model & Tata Kelola</a>
+                    <a href="#roadmap" class="hover:text-slate-950 transition-colors" data-i18n="nav_road">Pilot & Roadmap</a>
+                </nav>
+
+                <!-- Right Controls: Bilingual Switcher + Print Dossier + CTA -->
+                <div class="flex items-center gap-2.5">
+                    <!-- Language Toggle -->
+                    <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="Language Switcher">
+                        <button type="button" id="btn-id" onclick="setLanguage('id')" class="px-2.5 py-1 text-xs font-bold rounded-md transition-all bg-white text-slate-900 shadow-xs">
+                            ID
+                        </button>
+                        <button type="button" id="btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 text-xs font-bold rounded-md transition-all text-slate-500 hover:text-slate-900">
+                            EN
+                        </button>
+                    </div>
+
+                    <button onclick="window.print()" title="Print / Save Executive Brief PDF" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 transition-colors">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                    </button>
+
+                    <a href="#partnership" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold tracking-wide transition-all shadow-xs">
+                        <span data-i18n="nav_cta">Bermitra</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-1.5">
+            <a href="#proposition" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50" data-i18n="nav_prop">Proposisi</a>
+            <a href="#architecture" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50" data-i18n="nav_arch">Arsitektur Agromaritim</a>
+            <a href="#sectors" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50" data-i18n="nav_sec">4 Sektor</a>
+            <a href="#platforms" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50" data-i18n="nav_cap">KOMETA Mart & Platform</a>
+            <a href="#operating-model" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50" data-i18n="nav_op">Model & Tata Kelola</a>
+            <a href="#roadmap" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50" data-i18n="nav_road">Pilot & Roadmap</a>
+            <div class="pt-3">
+                <a href="#partnership" onclick="toggleMobileMenu()" class="w-full flex justify-center items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-bold">
+                    <span data-i18n="nav_cta">Bermitra Dengan KOMETA</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SLIDE 01 & 02: HERO SECTION & AGROMARITIME VALUE PROPOSITION -->
+    <section class="agromaritime-canvas border-b border-slate-200/90 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left 7 Columns: Executive Positioning -->
+                <div class="lg:col-span-7">
+                    <!-- Dual Agro + Maritime Pill -->
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-executive mb-7">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                            <span class="w-2 h-2 rounded-full bg-emerald-600"></span> AGRO
+                        </span>
+                        <span class="text-slate-300">+</span>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-800">
+                            <span class="w-2 h-2 rounded-full bg-cyan-600"></span> MARITIM
+                        </span>
+                        <span class="text-slate-300">|</span>
+                        <span class="font-mono text-[11px] font-semibold text-slate-600" data-i18n="hero_badge">MASTER PRESENTATION • DES 2026</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] tracking-tight text-slate-900 leading-[1.1] mb-6" data-i18n="hero_title">
+                        KOMETA: Ekosistem Agromaritim Terintegrasi.
+                    </h1>
+
+                    <p class="text-lg sm:text-xl font-medium text-slate-800 leading-relaxed mb-4" data-i18n="hero_lead">
+                        Menghubungkan aset produktif darat dan laut, produsen, teknologi, serta pasar dalam satu orkestrasi ekonomi.
+                    </p>
+
+                    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-9" data-i18n="hero_sub">
+                        KOMETA bertindak sebagai integrator ekosistem agromaritim—mengubah lahan pertanian, tambak, kapal perikanan, dan peternakan yang terfragmentasi menjadi sistem produksi terukur yang terhubung langsung ke permintaan industri tanpa harus memiliki seluruh aset secara mandiri.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <a href="#architecture" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-all shadow-sm">
+                            <span data-i18n="hero_btn1">Lihat Arsitektur Agromaritim</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#roadmap" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-semibold text-sm transition-all">
+                            <span data-i18n="hero_btn2">Prioritas Pilot: Jagung & Padi</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right 5 Columns: Visual Agromaritime Synthesis Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-7 sm:p-8 shadow-elevated relative">
+                        <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100">
+                            <div>
+                                <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-slate-400">01 / STRATEGIC ROLE</span>
+                                <h2 class="font-display font-bold text-lg text-slate-900 mt-0.5" data-i18n="card_orch_t">Orkestrator Ekosistem Agromaritim</h2>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-bold">ASSET-LIGHT</span>
+                        </div>
+
+                        <!-- Agro & Maritime Dual Continuum -->
+                        <div class="grid grid-cols-2 gap-3.5 mb-6">
+                            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                                <div class="flex items-center gap-2 text-emerald-800 font-bold text-xs uppercase tracking-wider mb-2">
+                                    <i data-lucide="sprout" class="w-4 h-4"></i>
+                                    <span>MATRA DARAT (AGRO)</span>
+                                </div>
+                                <ul class="text-xs text-slate-700 space-y-1.5 font-medium">
+                                    <li>• Agribusiness (Pangan & Kebun)</li>
+                                    <li>• Livestock (Peternakan Terpadu)</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-cyan-50/70 border border-cyan-200/80">
+                                <div class="flex items-center gap-2 text-cyan-800 font-bold text-xs uppercase tracking-wider mb-2">
+                                    <i data-lucide="waves" class="w-4 h-4"></i>
+                                    <span>MATRA LAUT (MARITIM)</span>
+                                </div>
+                                <ul class="text-xs text-slate-700 space-y-1.5 font-medium">
+                                    <li>• Aquaculture (Budidaya Perairan)</li>
+                                    <li>• Capture Fisheries (Tangkap)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Bridge to KOMETA Mart -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 mb-5">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold text-slate-900">KOMETA MART</span>
+                                <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">COMMERCIAL LAYER</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="card_orch_mart">
+                                Agregasi, verifikasi mutu, pengadaan (procurement), dan perdagangan B2B lintas sektor agromaritim.
+                            </p>
+                        </div>
+
+                        <div class="text-xs text-slate-500 italic border-l-2 border-emerald-700 pl-3" data-i18n="card_orch_quote">
+                            “Mengorkestrasi ekosistem — tidak berupaya membangun setiap teknologi atau memiliki seluruh aset secara mandiri.”
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 02: 3 Foundational Pillars (Assets, Operations, Markets) -->
+            <div id="proposition" class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 pt-12 border-t border-slate-200/90">
+                <div class="exec-card p-7 rounded-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs font-bold tracking-wider uppercase text-emerald-800 bg-emerald-50 border border-emerald-200/70 px-2.5 py-1 rounded-md">01 • ASSETS</span>
+                        <i data-lucide="layers" class="w-5 h-5 text-emerald-700"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2" data-i18n="p1_t">Aset Produktif Agromaritim</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="p1_d">
+                        Lahan pertanian, tambak budidaya, kapal perikanan, peternakan, fasilitas pengolahan, serta infrastruktur produktif darat dan pesisir.
+                    </p>
+                </div>
+
+                <div class="exec-card p-7 rounded-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs font-bold tracking-wider uppercase text-cyan-800 bg-cyan-50 border border-cyan-200/70 px-2.5 py-1 rounded-md">02 • OPERATIONS</span>
+                        <i data-lucide="network" class="w-5 h-5 text-cyan-700"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2" data-i18n="p2_t">Operasional Terstandar</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="p2_d">
+                        Produsen yang terorganisir, struktur koperasi yang kuat, standar operasional baku (SOP), dan kinerja produksi yang terukur.
+                    </p>
+                </div>
+
+                <div class="exec-card p-7 rounded-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs font-bold tracking-wider uppercase text-amber-800 bg-amber-50 border border-amber-200/70 px-2.5 py-1 rounded-md">03 • MARKETS</span>
+                        <i data-lucide="briefcase" class="w-5 h-5 text-amber-700"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2" data-i18n="p3_t">Konektivitas Pasar</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="p3_d">
+                        Agregasi, pemrosesan pascapanen, pengadaan (procurement), distribusi rantai dingin & kering, serta hubungan pembeli industri.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 03, 04 & 11: THE OPPORTUNITY & AGROMARITIME ARCHITECTURE -->
+    <section id="architecture" class="py-20 lg:py-28 bg-slate-50/60 border-b border-slate-200/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Slide 03: The Coordination Gap -->
+            <div class="max-w-3xl mb-12">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-800 block mb-2.5">02 / THE OPPORTUNITY • COORDINATION GAP</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-4" data-i18n="opp_t">
+                    Sektor produktif agromaritim terhubung oleh rantai nilai — namun sering dikelola secara terpisah
+                </h2>
+                <p class="text-base text-slate-600 leading-relaxed" data-i18n="opp_sub">
+                    Peluangnya bukan sekadar meningkatkan volume produksi di hulu, melainkan menyambungkan keseluruhan sistem operasional dan komersial dari lahan maupun laut hingga ke pembeli.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-executive">
+                    <span class="font-mono text-xs font-bold text-slate-400 block mb-3">GAP 01</span>
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-2" data-i18n="g1_t">Aset Terfragmentasi</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="g1_d">Lahan pertanian, tambak, dan aset produksi belum terpetakan dengan baik, kurang termanfaatkan, atau terputus.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-executive">
+                    <span class="font-mono text-xs font-bold text-slate-400 block mb-3">GAP 02</span>
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-2" data-i18n="g2_t">Produsen Terputus</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="g2_d">Petani, nelayan, pembudidaya, peternak, dan koperasi sering tidak memiliki sistem operasional yang terkoordinasi.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-executive">
+                    <span class="font-mono text-xs font-bold text-slate-400 block mb-3">GAP 03</span>
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-2" data-i18n="g3_t">Kesenjangan Teknologi</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="g3_d">Solusi teknologi tersedia, tetapi adopsi, integrasi, pemeliharaan, dan kontinuitas data masih menjadi kendala.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-executive">
+                    <span class="font-mono text-xs font-bold text-slate-400 block mb-3">GAP 04</span>
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-2" data-i18n="g4_t">Koneksi Pasar Lemah</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="g4_d">Perencanaan produksi, standar kualitas, agregasi, logistik, dan permintaan pembeli sering tidak selaras.</p>
+                </div>
+            </div>
+
+            <!-- Slide 04 & 11: Unified Agromaritime Architecture Blueprint -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 lg:p-12 shadow-executive">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 pb-6 border-b border-slate-100 gap-4">
+                    <div>
+                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-800 block mb-2">03 & 10 / AGROMARITIME ECOSYSTEM ARCHITECTURE</span>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900" data-i18n="arch_h">
+                            Satu Ekosistem Agromaritim Terintegrasi
+                        </h3>
+                    </div>
+                    <p class="text-sm text-slate-600 max-w-md" data-i18n="arch_note">
+                        Memisahkan sektor, solusi, kapabilitas, dan lini bisnis agar ekosistem mudah dipahami, dapat diskalakan, dan akuntabel secara komersial.
+                    </p>
+                </div>
+
+                <!-- Top Node: KOMETA Integrator -->
+                <div class="max-w-4xl mx-auto">
+                    <div class="rounded-2xl bg-slate-900 text-white p-6 text-center shadow-sm">
+                        <div class="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-emerald-400 mb-1">ECOSYSTEM INTEGRATOR</div>
+                        <div class="font-display font-extrabold text-2xl tracking-tight">KOMETA AGROMARITIME SYSTEM</div>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1.5" data-i18n="arch_top_sub">
+                            Orkestrasi Lintas Matra • Tata Kelola Koperasi • Standar Operasional • Integrasi Data & Mitra Spesialis
+                        </p>
+                    </div>
+
+                    <!-- Connecting Stem -->
+                    <div class="grid grid-cols-2 max-w-xl mx-auto">
+                        <div class="border-r border-slate-300 h-7"></div>
+                        <div class="h-7"></div>
+                    </div>
+
+                    <!-- Dual Continuum: AGRO PILLAR vs MARITIME PILLAR -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Left Pillar: AGRO -->
+                        <div class="rounded-2xl border-2 border-emerald-700/25 bg-emerald-50/30 p-5 sm:p-6">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-emerald-200/70">
+                                <span class="inline-flex items-center gap-2 font-display font-bold text-sm uppercase tracking-wider text-emerald-900">
+                                    <i data-lucide="trees" class="w-4 h-4 text-emerald-700"></i>
+                                    <span data-i18n="pillar_agro">PILAR AGRO (DARAT)</span>
+                                </span>
+                                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-700 text-white">2 SECTORS</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div class="bg-white p-4 rounded-xl border border-emerald-200/80">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="font-display font-bold text-sm text-slate-900">Agribusiness</span>
+                                        <span class="text-[9px] font-mono font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">PILOT #1</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600" data-i18n="arch_s1">Tanaman Pangan (Jagung, Padi) & Perkebunan</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-emerald-200/80">
+                                    <div class="font-display font-bold text-sm text-slate-900 mb-1">Livestock</div>
+                                    <p class="text-xs text-slate-600" data-i18n="arch_s4">Unggas, Sapi Potong/Perah, Kambing, Domba</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Pillar: MARITIME -->
+                        <div class="rounded-2xl border-2 border-cyan-700/25 bg-cyan-50/30 p-5 sm:p-6">
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-cyan-200/70">
+                                <span class="inline-flex items-center gap-2 font-display font-bold text-sm uppercase tracking-wider text-cyan-900">
+                                    <i data-lucide="anchor" class="w-4 h-4 text-cyan-700"></i>
+                                    <span data-i18n="pillar_maritime">PILAR MARITIM (PERAIRAN)</span>
+                                </span>
+                                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-700 text-white">2 SECTORS</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div class="bg-white p-4 rounded-xl border border-cyan-200/80">
+                                    <div class="font-display font-bold text-sm text-slate-900 mb-1">Aquaculture</div>
+                                    <p class="text-xs text-slate-600" data-i18n="arch_s2">Udang, Ikan Tawar/Payau, Budidaya Laut & Rumput Laut</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-cyan-200/80">
+                                    <div class="font-display font-bold text-sm text-slate-900 mb-1">Capture Fisheries</div>
+                                    <p class="text-xs text-slate-600" data-i18n="arch_s3">Intelijen Maritim, VMS Kapal, E-Logbook & Cold Chain</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connecting Stem Down -->
+                    <div class="grid grid-cols-2 max-w-xl mx-auto">
+                        <div class="border-r border-slate-300 h-7"></div>
+                        <div class="h-7"></div>
+                    </div>
+
+                    <!-- Bottom Layer: KOMETA Mart -->
+                    <div class="rounded-2xl bg-slate-50 border-2 border-slate-900/15 p-6 text-center">
+                        <div class="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-widest uppercase text-amber-800 mb-1.5">
+                            <i data-lucide="store" class="w-4 h-4"></i>
+                            <span>KOMETA MART | COMMERCE & MARKET CONNECTIVITY</span>
+                        </div>
+                        <p class="text-sm text-slate-700 max-w-2xl mx-auto" data-i18n="arch_bottom_sub">
+                            Satu lapisan komersial terpadu yang menghubungkan hasil produksi sektor Agro dan Maritim langsung ke pembeli industri, grosir, ritel, dan institusi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 11: 4-Tier Operating Architecture Matrix -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10 pt-8 border-t border-slate-200">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800">01 • SECTORS (WHERE)</span>
+                        <p class="text-xs text-slate-700 font-medium mt-1.5 leading-relaxed">Agribusiness • Aquaculture • Capture Fisheries • Livestock</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-800">02 • SOLUTIONS (WHAT)</span>
+                        <p class="text-xs text-slate-700 font-medium mt-1.5 leading-relaxed">Land Intelligence • Farm Management • Pond Intelligence • Vessel & Catch</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-700">03 • CAPABILITIES (HOW)</span>
+                        <p class="text-xs text-slate-700 font-medium mt-1.5 leading-relaxed">Geo / Aerial / AI • IoT / Data • Operational Systems • Partner Integration</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800">04 • BUSINESS LINES (VALUE)</span>
+                        <p class="text-xs text-slate-700 font-medium mt-1.5 leading-relaxed">Project & Asset Mgmt • AgroIndustry • KOMETA Mart • Investment Services</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDES 05 — 08: INTERACTIVE 4-SECTOR AGROMARITIME PORTFOLIO -->
+    <section id="sectors" class="py-20 lg:py-28 bg-white border-b border-slate-200/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-800 block mb-2.5">04 — 07 / AGROMARITIME SECTOR PORTFOLIO</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-3" data-i18n="sec_h">
+                    Portofolio Empat Sektor Produksi
+                </h2>
+                <p class="text-base text-slate-600" data-i18n="sec_sub">
+                    Setiap sektor memiliki karakter risiko, kebutuhan teknologi, dan rantai nilai tersendiri—disatukan oleh standar operasional dan infrastruktur pasar KOMETA.
+                </p>
+            </div>
+
+            <!-- Interactive Sector Selector Tabs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-8" role="tablist">
+                <button onclick="selectSector('agri')" id="tab-agri" class="sector-tab-active p-5 rounded-2xl border text-left transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-600 text-white">AGRO • PILOT #1</span>
+                        <i data-lucide="wheat" class="w-4 h-4 opacity-80"></i>
+                    </div>
+                    <div class="font-display font-bold text-lg">Agribusiness</div>
+                    <div class="text-xs opacity-75 mt-0.5" data-i18n="tab_s1">Tanaman Pangan & Perkebunan</div>
+                </button>
+
+                <button onclick="selectSector('aqua')" id="tab-aqua" class="sector-tab-inactive p-5 rounded-2xl border text-left transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200">MARITIME • 02</span>
+                        <i data-lucide="waves" class="w-4 h-4 text-cyan-700"></i>
+                    </div>
+                    <div class="font-display font-bold text-lg">Aquaculture</div>
+                    <div class="text-xs opacity-75 mt-0.5" data-i18n="tab_s2">Budidaya Perairan Terkelola</div>
+                </button>
+
+                <button onclick="selectSector('fish')" id="tab-fish" class="sector-tab-inactive p-5 rounded-2xl border text-left transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200">MARITIME • 03</span>
+                        <i data-lucide="compass" class="w-4 h-4 text-cyan-700"></i>
+                    </div>
+                    <div class="font-display font-bold text-lg">Capture Fisheries</div>
+                    <div class="text-xs opacity-75 mt-0.5" data-i18n="tab_s3">Perikanan Tangkap & Kapal</div>
+                </button>
+
+                <button onclick="selectSector('live')" id="tab-live" class="sector-tab-inactive p-5 rounded-2xl border text-left transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">AGRO • 04</span>
+                        <i data-lucide="sprout" class="w-4 h-4 text-emerald-700"></i>
+                    </div>
+                    <div class="font-display font-bold text-lg">Livestock</div>
+                    <div class="text-xs opacity-75 mt-0.5" data-i18n="tab_s4">Sistem Peternakan Produktif</div>
+                </button>
+            </div>
+
+            <!-- Dynamic Sector Content Canvas -->
+            <div id="sector-panel" class="bg-slate-50/80 rounded-3xl border border-slate-200 p-6 sm:p-10">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDES 09 & 10: KOMETA MART & 8 SHARED CAPABILITIES -->
+    <section id="platforms" class="py-20 lg:py-28 bg-slate-50/60 border-b border-slate-200/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Slide 09: KOMETA Mart -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-7 sm:p-10 mb-20 shadow-executive">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-100">
+                    <div>
+                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-800 block mb-2">08 / COMMERCIAL ECOSYSTEM LAYER</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900" data-i18n="mart_h">
+                            KOMETA Mart: Menghubungkan Produksi Agromaritim ke Permintaan Pasar
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl" data-i18n="mart_sub">
+                            Lapisan bisnis komersial mandiri yang terhubung ke seluruh empat sektor produksi—memfasilitasi marketplace B2B, pengadaan, agregasi, dan perdagangan terverifikasi.
+                        </p>
+                    </div>
+                    <div class="shrink-0">
+                        <div class="px-4 py-2.5 rounded-xl bg-slate-900 text-white font-mono text-xs font-bold tracking-wider">
+                            B2B MARKETPLACE • AGGREGATION • TRADE
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-8">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-mono text-[11px] font-bold text-emerald-800 uppercase block mb-2">01 • SELLERS</span>
+                        <h4 class="font-display font-bold text-slate-900 mb-1.5" data-i18n="m1_t">Pemasok & Produsen</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="m1_d">Petani, koperasi, nelayan, pembudidaya, peternak, pengolah (processors), dan pelaku UMKM.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-mono text-[11px] font-bold text-cyan-800 uppercase block mb-2">02 • BUYERS</span>
+                        <h4 class="font-display font-bold text-slate-900 mb-1.5" data-i18n="m2_t">Pembeli & Offtaker</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="m2_d">Industri pengolahan pangan/pakan, pedagang grosir, ritel, institusi, dan konsumen akhir.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-mono text-[11px] font-bold text-slate-700 uppercase block mb-2">03 • SERVICES</span>
+                        <h4 class="font-display font-bold text-slate-900 mb-1.5" data-i18n="m3_t">Layanan Komersial</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="m3_d">Manajemen pesanan (order management), verifikasi pemasok, penjaminan mutu, dan pemenuhan logistik.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-mono text-[11px] font-bold text-amber-800 uppercase block mb-2">04 • REVENUE</span>
+                        <h4 class="font-display font-bold text-slate-900 mb-1.5" data-i18n="m4_t">Model Pendapatan</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="m4_d">Biaya transaksi (transaction fees), layanan pengadaan (procurement), serta margin agregasi dan distribusi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: 8 Shared Capabilities -->
+            <div class="max-w-3xl mb-10">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-800 block mb-2.5">09 / SHARED CAPABILITIES</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-3" data-i18n="cap_h">
+                    Delapan Kapabilitas Inti Penggerak Ekosistem
+                </h2>
+                <p class="text-base text-slate-600" data-i18n="cap_sub">
+                    Kapabilitas strategis modular—bukan delapan produk yang wajib dibangun sekaligus sebelum peluncuran, melainkan diaktifkan sesuai kebutuhan proyek. Klik kartu untuk detail.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="cap-grid">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDES 12, 13, 14 & 17: OPERATING MODEL, STAKEHOLDER VALUE, BUSINESS MODEL & GOVERNANCE -->
+    <section id="operating-model" class="py-20 lg:py-28 bg-white border-b border-slate-200/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Slide 12: Asset-Light Operating Model -->
+            <div class="max-w-3xl mb-12">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-800 block mb-2.5">11 / ASSET-LIGHT OPERATING MODEL</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-3" data-i18n="op_h">
+                    KOMETA adalah Integrator — Spesialis Menghadirkan Teknologi Spesialis
+                </h2>
+                <p class="text-base text-slate-600" data-i18n="op_sub">
+                    Bangun apa yang menjadi diferensiasi utama KOMETA. Integrasikan perangkat yang sudah teruji. Bermitra atau white-label di mana kapabilitas spesialis sudah tersedia.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
+                <div class="p-6 rounded-2xl bg-slate-900 text-white shadow-sm">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-400 block mb-2">ECOSYSTEM INTEGRATOR</span>
+                    <h3 class="font-display font-bold text-xl mb-3">KOMETA</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="op1">
+                        Desain proyek, orkestrasi mitra, koordinasi koperasi & aset, serta pengawasan operasional menyeluruh.
+                    </p>
+                </div>
+                <div class="exec-card p-6 rounded-2xl">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-cyan-800 block mb-2">SPECIALIST TECH</span>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Tech Partners</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="op2">
+                        Perangkat keras, software, sensor IoT, GIS, model AI, konektivitas, dan pemeliharaan teknis.
+                    </p>
+                </div>
+                <div class="exec-card p-6 rounded-2xl">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-800 block mb-2">PRODUCER GOVERNANCE</span>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Cooperatives</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="op3">
+                        Organisasi produsen, koordinasi anggota, operasional lapangan lokal, dan tata kelola yang transparan.
+                    </p>
+                </div>
+                <div class="exec-card p-6 rounded-2xl">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-800 block mb-2">COMMERCIAL & SUPPLY</span>
+                    <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Industry Partners</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="op4">
+                        Pemasok sarana produksi (input), fasilitas pengolahan, logistik, pembeli (offtakers), dan distribusi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Slide 13: Stakeholder Value Alignment -->
+            <div class="mb-20">
+                <div class="mb-8">
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-800 block mb-2">12 / STAKEHOLDER VALUE ALIGNMENT</span>
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900" data-i18n="sv_h">
+                        Satu Ekosistem Agromaritim. Nilai Nyata bagi Setiap Partisipan.
+                    </h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-700"></span>
+                            <h4 class="font-display font-bold text-slate-900" data-i18n="sv1_t">Pemilik Aset (Asset Owners)</h4>
+                        </div>
+                        <p class="text-sm text-slate-600" data-i18n="sv1_d">Visibilitas aset, optimalisasi pemanfaatan, mitra operator terpercaya, dan kinerja aset terukur.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-700"></span>
+                            <h4 class="font-display font-bold text-slate-900" data-i18n="sv2_t">Petani, Nelayan & Produsen</h4>
+                        </div>
+                        <p class="text-sm text-slate-600" data-i18n="sv2_d">Koordinasi lebih baik, akses input berkualitas, dukungan operasional, dan kepastian akses pasar.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-700"></span>
+                            <h4 class="font-display font-bold text-slate-900" data-i18n="sv3_t">Koperasi (Cooperatives)</h4>
+                        </div>
+                        <p class="text-sm text-slate-600" data-i18n="sv3_d">Layanan anggota lebih baik, tata kelola lebih kuat, dukungan data, dan daya tawar kolektif.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-700"></span>
+                            <h4 class="font-display font-bold text-slate-900" data-i18n="sv4_t">Industri & Pembeli</h4>
+                        </div>
+                        <p class="text-sm text-slate-600" data-i18n="sv4_d">Pasokan lebih andal, ketertelusuran (traceability), kualitas terstandar, dan visibilitas pengadaan.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-700"></span>
+                            <h4 class="font-display font-bold text-slate-900" data-i18n="sv5_t">Penyedia Teknologi</h4>
+                        </div>
+                        <p class="text-sm text-slate-600" data-i18n="sv5_d">Saluran distribusi terstruktur, implementasi lapangan, integrasi, dan peluang layanan berulang.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+                            <h4 class="font-display font-bold text-slate-900" data-i18n="sv6_t">Mitra Modal (Capital Partners)</h4>
+                        </div>
+                        <p class="text-sm text-slate-600" data-i18n="sv6_d">Proyek terkurasi, data transparan, pemantauan ketat, dan kesiapan investasi (investment readiness).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 14 & 17: Modular Business Model + Governance & Trust -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left 7 Cols: 6 Revenue Streams -->
+                <div class="lg:col-span-7 bg-slate-50/80 rounded-3xl border border-slate-200 p-7 sm:p-9">
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-800 block mb-2">13 / MODULAR BUSINESS MODEL</span>
+                    <h3 class="font-display font-bold text-2xl text-slate-900 mb-2" data-i18n="bm_h">Enam Aliran Pendapatan Modular</h3>
+                    <p class="text-sm text-slate-600 mb-6" data-i18n="bm_sub">
+                        Diaktifkan hanya ketika nilai telah tercipta. Setiap proyek hanya menggunakan lini pendapatan yang sesuai dengan kontrak dan peran operasionalnya.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="font-mono text-[11px] font-bold text-emerald-800 block mb-1">01 • PROJECT DEVELOPMENT</span>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="bm1">Studi kelayakan, penilaian lahan/aset, persiapan proyek, dan jasa pengembangan.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="font-mono text-[11px] font-bold text-emerald-800 block mb-1">02 • MANAGEMENT SERVICES</span>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="bm2">Biaya manajemen aset, koperasi, produksi, dan operasional lapangan.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="font-mono text-[11px] font-bold text-cyan-800 block mb-1">03 • TECH & INTEGRATION</span>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="bm3">Margin implementasi, integrasi sistem, lisensi, distribusi, dan pemeliharaan.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="font-mono text-[11px] font-bold text-cyan-800 block mb-1">04 • COMMERCE & SUPPLY CHAIN</span>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="bm4">Komisi marketplace, layanan pengadaan (procurement), agregasi, dan logistik.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="font-mono text-[11px] font-bold text-amber-800 block mb-1">05 • AGROINDUSTRY</span>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="bm5">Pendapatan layanan pengolahan, penyimpanan (storage), penanganan, dan infrastruktur.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="font-mono text-[11px] font-bold text-amber-800 block mb-1">06 • DATA & INTELLIGENCE</span>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="bm6">Layanan analitik, pemantauan, pelaporan, dan informasi intelijen premium.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Governance & Trust -->
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-executive flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-slate-500 block mb-2">16 / GOVERNANCE & TRUST</span>
+                        <h3 class="font-display font-bold text-2xl text-slate-900 mb-2" data-i18n="gov_h">Peran Jelas & Ekonomi Transparan</h3>
+                        <p class="text-sm text-slate-600 mb-6" data-i18n="gov_sub">
+                            Karena ekosistem mencakup layanan koperasi, manajemen aset, distribusi input, dan perdagangan, setiap peran diatur dengan tata kelola tegas.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <h4 class="font-display font-bold text-sm text-slate-900 mb-1" data-i18n="gov1_t">Pemisahan Peran (Role Separation)</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed" data-i18n="gov1_d">Kontrak, hak keputusan, pembukuan, dan pelaporan terpisah untuk manajemen koperasi, operasional, trading, dan marketplace.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <h4 class="font-display font-bold text-sm text-slate-900 mb-1" data-i18n="gov2_t">Penetapan Harga Transparan</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed" data-i18n="gov2_d">Keterbukaan penuh atas biaya layanan, komisi, margin input, potongan kualitas, harga pembeli, dan syarat pembayaran.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <h4 class="font-display font-bold text-sm text-slate-900 mb-1" data-i18n="gov3_t">Hak Data & Kemitraan</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed" data-i18n="gov3_d">Kejelasan kepemilikan data, persetujuan (consent), akses API, HAKI, SLA, eksklusivitas, dan hak keluar (exit rights).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SLIDES 15, 16, 18 & 19: FIRST EXECUTION PILOT, ROADMAP & KPI IMPACT -->
+    <section id="roadmap" class="py-20 lg:py-28 bg-slate-50/60 border-b border-slate-200/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Slides 15 & 16: First Execution Priority (Corn & Rice) -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-7 sm:p-10 mb-20 shadow-executive">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full inline-block mb-3">
+                            14 & 15 / FIRST EXECUTION PRIORITY
+                        </span>
+                        <h2 class="font-display font-bold text-3xl text-slate-900 mb-4" data-i18n="pil_h">
+                            Mulai dengan Agribisnis: Jagung & Padi
+                        </h2>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6" data-i18n="pil_sub">
+                            Ekosistem tetap bervisi agromaritim, namun proyek percontohan pertama secara strategis difokuskan pada komoditas pangan utama (Jagung & Padi) menggunakan model komersial praktis tanpa harus memiliki seluruh rantai nilai.
+                        </p>
+
+                        <div class="space-y-3 mb-6">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                                <span class="font-mono text-[11px] font-bold bg-emerald-700 text-white px-2 py-0.5 rounded shrink-0 mt-0.5">CORN</span>
+                                <p class="text-xs text-slate-700 leading-relaxed" data-i18n="pil_corn">Perencanaan produksi, koordinasi petani & koperasi, pengeringan (drying), kontrol mutu, dan penyerapan industri.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                                <span class="font-mono text-[11px] font-bold bg-cyan-700 text-white px-2 py-0.5 rounded shrink-0 mt-0.5">RICE</span>
+                                <p class="text-xs text-slate-700 leading-relaxed" data-i18n="pil_rice">Perencanaan produksi, panen & pascapanen, penggilingan (milling), kontrol mutu, dan distribusi pasar.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-slate-800">
+                            <span class="font-mono font-bold text-amber-900 block mb-1">KOMETA PILOT REVENUE MODEL:</span>
+                            <span data-i18n="pil_rev">Biaya persiapan proyek • Biaya manajemen operasional • Biaya layanan pasar / pengadaan terkontrak.</span>
+                        </div>
+                    </div>
+
+                    <!-- 4-Party Pilot Commercial Workflow -->
+                    <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-8">
+                        <div class="font-mono text-xs font-bold uppercase tracking-widest text-slate-500 text-center mb-6" data-i18n="pil_diag">
+                            MODEL KOMERSIAL PILOT — KOLABORASI EMPAT PIHAK
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-white p-5 rounded-xl border border-slate-200">
+                                <span class="font-mono text-[10px] font-bold text-slate-400 block mb-1">01 • LAND / SPONSOR</span>
+                                <h4 class="font-display font-bold text-sm text-slate-900 mb-1" data-i18n="pn1_t">Pemilik Lahan / Sponsor</h4>
+                                <p class="text-xs text-slate-600" data-i18n="pn1_d">Menyediakan akses lahan produktif atau mandat pelaksanaan proyek.</p>
+                            </div>
+                            <div class="bg-slate-900 text-white p-5 rounded-xl">
+                                <span class="font-mono text-[10px] font-bold text-emerald-400 block mb-1">02 • ECOSYSTEM INTEGRATOR</span>
+                                <h4 class="font-display font-bold text-sm text-white mb-1">KOMETA</h4>
+                                <p class="text-xs text-slate-300" data-i18n="pn2_d">Mempersiapkan, mengoordinasikan, dan memantau kinerja proyek secara menyeluruh.</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-slate-200">
+                                <span class="font-mono text-[10px] font-bold text-emerald-800 block mb-1">03 • COOPERATIVE</span>
+                                <h4 class="font-display font-bold text-sm text-slate-900 mb-1" data-i18n="pn3_t">Koperasi & Petani</h4>
+                                <p class="text-xs text-slate-600" data-i18n="pn3_d">Mengorganisir petani dan eksekusi lokal; memegang hak transparan atas produksi & penjualan.</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-slate-200">
+                                <span class="font-mono text-[10px] font-bold text-cyan-800 block mb-1">04 • BUYER / OFFTAKER</span>
+                                <h4 class="font-display font-bold text-sm text-slate-900 mb-1" data-i18n="pn4_t">Pembeli / Offtaker</h4>
+                                <p class="text-xs text-slate-600" data-i18n="pn4_d">Menetapkan standar kualitas, volume kebutuhan, dan syarat pembelian terkontrak.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 18: 4-Phase Stage-Gated Roadmap -->
+            <div class="mb-20">
+                <div class="max-w-3xl mb-10">
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-800 block mb-2">17 / STAGE-GATED DEVELOPMENT ROADMAP</span>
+                    <h3 class="font-display font-bold text-3xl text-slate-900 mb-3" data-i18n="rd_h">
+                        Buktikan Satu Model Operasional Sebelum Mereplikasi Lintas Sektor
+                    </h3>
+                    <p class="text-base text-slate-600" data-i18n="rd_sub">
+                        Peta jalan bertahap mencegah luasnya cakupan ekosistem agromaritim berubah menjadi kompleksitas eksekusi.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+                    <div class="bg-white p-6 rounded-2xl border-t-4 border-t-emerald-700 border border-slate-200 shadow-executive">
+                        <span class="font-mono text-xs font-bold text-emerald-800">PHASE 01</span>
+                        <h4 class="font-display font-bold text-xl text-slate-900 mt-1 mb-2">Validate</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="ph1">Validasi satu klaster pertanian, akses lahan & petani, permintaan pembeli, pembayar, dan unit economics.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border-t-4 border-t-cyan-700 border border-slate-200 shadow-executive">
+                        <span class="font-mono text-xs font-bold text-cyan-800">PHASE 02</span>
+                        <h4 class="font-display font-bold text-xl text-slate-900 mt-1 mb-2">Pilot</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="ph2">Operasikan proyek jagung dan padi dengan ruang lingkup jelas, kontrak, baseline, dan pengukuran ketat.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border-t-4 border-t-slate-700 border border-slate-200 shadow-executive">
+                        <span class="font-mono text-xs font-bold text-slate-700">PHASE 03</span>
+                        <h4 class="font-display font-bold text-xl text-slate-900 mt-1 mb-2">Replicate</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="ph3">Perluas ke klaster tambahan serta standarisasi FarmOS, sistem data, dan playbook kemitraan.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border-t-4 border-t-slate-900 border border-slate-200 shadow-executive">
+                        <span class="font-mono text-xs font-bold text-slate-900">PHASE 04</span>
+                        <h4 class="font-display font-bold text-xl text-slate-900 mt-1 mb-2">Extend</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="ph4">Masuk ke perkebunan lalu sektor maritim & peternakan menggunakan kapabilitas bersama yang telah teruji.</p>
+                    </div>
+                </div>
+
+                <!-- Go / No-Go Gates -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 shrink-0">GO / NO-GO GATES:</span>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700" data-i18n="gt1">1. Akses Legal Terverifikasi</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700" data-i18n="gt2">2. Pembayar Berkomitmen</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700" data-i18n="gt3">3. Komitmen Pembeli</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900" data-i18n="gt4">4. Ekonomi Produsen Positif</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-900" data-i18n="gt5">5. Kontribusi KOMETA Positif</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 19: 6-Dimension KPI Impact Framework -->
+            <div>
+                <div class="max-w-3xl mb-8">
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-800 block mb-2">18 / PERFORMANCE & IMPACT KPI</span>
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900" data-i18n="kpi_h">
+                        Mengukur Dampak Ekonomi — Bukan Sekadar Adopsi Teknologi
+                    </h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                        <span class="font-mono text-[11px] font-bold text-emerald-800 uppercase block mb-2">01 • PRODUCTION</span>
+                        <p class="text-sm font-semibold text-slate-900" data-i18n="k1">Hasil panen per hektar • Tingkat susut panen • Kualitas produksi</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                        <span class="font-mono text-[11px] font-bold text-emerald-800 uppercase block mb-2">02 • PRODUCER ECONOMICS</span>
+                        <p class="text-sm font-semibold text-slate-900" data-i18n="k2">Pendapatan bersih produsen • Efisiensi biaya input • Siklus pembayaran</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                        <span class="font-mono text-[11px] font-bold text-cyan-800 uppercase block mb-2">03 • OPERATIONS</span>
+                        <p class="text-sm font-semibold text-slate-900" data-i18n="k3">Luas area/aset terkelola • Ketepatan waktu aktivitas • Varians biaya</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                        <span class="font-mono text-[11px] font-bold text-cyan-800 uppercase block mb-2">04 • MARKET</span>
+                        <p class="text-sm font-semibold text-slate-900" data-i18n="k4">Volume terjual • Tingkat penerimaan mutu • Retensi pembeli</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                        <span class="font-mono text-[11px] font-bold text-amber-800 uppercase block mb-2">05 • KOMETA ECONOMICS</span>
+                        <p class="text-sm font-semibold text-slate-900" data-i18n="k5">Pendapatan per proyek • Biaya langsung • Margin kontribusi</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                        <span class="font-mono text-[11px] font-bold text-amber-800 uppercase block mb-2">06 • ECOSYSTEM IMPACT</span>
+                        <p class="text-sm font-semibold text-slate-900" data-i18n="k6">Jumlah anggota aktif • Utilisasi aset • Proyek yang dapat direplikasi</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SLIDES 20 & 21: PARTNERSHIP OPPORTUNITY & WORKING GROUP INQUIRY -->
+    <section id="partnership" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left 6 Cols: 5 Partnership Pillars -->
+                <div class="lg:col-span-6">
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-800 block mb-2.5">19 / PARTNERSHIP OPPORTUNITY</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-4" data-i18n="pt_h">
+                        Bangun Ekosistem Agromaritim Bersama Mitra Proyek yang Tepat
+                    </h2>
+                    <p class="text-base text-slate-600 mb-8" data-i18n="pt_sub">
+                        KOMETA membuka kemitraan strategis dengan pihak yang menghadirkan aset produktif, kapasitas produksi, teknologi spesialis, akses pasar, dan permodalan.
+                    </p>
+
+                    <div class="space-y-3.5">
+                        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                            <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 font-mono text-xs font-bold text-emerald-800">01</span>
+                            <div>
+                                <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base" data-i18n="pt1_t">Mitra Aset & Lahan (Asset & Land Partners)</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="pt1_d">Lahan terverifikasi, tambak, fasilitas pengolahan, dan akses lokasi proyek.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                            <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 font-mono text-xs font-bold text-emerald-800">02</span>
+                            <div>
+                                <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base" data-i18n="pt2_t">Koperasi & Produsen (Cooperatives & Producers)</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="pt2_d">Kelompok tani, nelayan, pembudidaya, peternak, kepemimpinan lokal, dan kapasitas operasional.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                            <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 font-mono text-xs font-bold text-cyan-800">03</span>
+                            <div>
+                                <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base" data-i18n="pt3_t">Mitra Teknologi (Technology Partners)</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="pt3_d">GIS, drone, AI, sensor IoT, sistem manajemen agromaritim, dan dukungan teknis.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                            <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 font-mono text-xs font-bold text-cyan-800">04</span>
+                            <div>
+                                <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base" data-i18n="pt4_t">Mitra Industri & Offtaker</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="pt4_d">Pemasok sarana produksi, pabrik pengolahan, pembeli hasil panen, dan jaringan distribusi.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                            <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 font-mono text-xs font-bold text-amber-800">05</span>
+                            <div>
+                                <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base" data-i18n="pt5_t">Mitra Modal & Institusi</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="pt5_d">Sponsor proyek, investor, pemerintah, dan institusi pembangunan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 6 Cols: Working Group Inquiry Form -->
+                <div class="lg:col-span-6 no-print">
+                    <div class="bg-slate-50/90 rounded-3xl border border-slate-200 p-7 sm:p-10">
+                        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-800 bg-white border border-slate-200 px-3 py-1 rounded-full mb-4">
+                            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                            <span>NEXT STEP • PILOT WORKING GROUP</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-slate-900 mb-2" data-i18n="fm_h">Inisiasi Kelompok Kerja Proyek</h3>
+                        <p class="text-sm text-slate-600 mb-6" data-i18n="fm_sub">
+                            Langkah berikutnya: memilih satu klaster pilot dan membentuk kelompok kerja proyek lintas fungsi. Sampaikan profil kemitraan Anda.
+                        </p>
+
+                        <form id="partner-form" onsubmit="handlePartnerSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="fm_name">Nama Lengkap *</label>
+                                    <input type="text" required placeholder="Nama Anda" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-slate-900">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="fm_org">Institusi / Perusahaan *</label>
+                                    <input type="text" required placeholder="Nama Organisasi" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-slate-900">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="fm_email">Email Kerja *</label>
+                                    <input type="email" required placeholder="nama@institusi.com" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-slate-900">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="fm_role">Kategori Kemitraan *</label>
+                                    <select required class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-slate-900">
+                                        <option value="asset">Asset & Land Partner</option>
+                                        <option value="coop">Cooperative & Producer</option>
+                                        <option value="tech">Technology Partner</option>
+                                        <option value="industry">Industry & Offtaker</option>
+                                        <option value="capital">Capital & Institutional Partner</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="fm_sec">Fokus Sektor Agromaritim</label>
+                                <div class="flex flex-wrap gap-2">
+                                    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
+                                        <input type="checkbox" checked class="accent-emerald-700"> Agribusiness (Corn/Rice)
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
+                                        <input type="checkbox" class="accent-cyan-700"> Aquaculture
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
+                                        <input type="checkbox" class="accent-cyan-700"> Capture Fisheries
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold cursor-pointer">
+                                        <input type="checkbox" class="accent-emerald-700"> Livestock
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="fm_msg">Ringkasan Potensi Kolaborasi / Lokasi Klaster</label>
+                                <textarea rows="3" placeholder="Jelaskan aset, kapabilitas teknologi, kebutuhan offtake, atau usulan klaster pilot..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-slate-900"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all shadow-sm flex items-center justify-center gap-2">
+                                <span data-i18n="fm_btn">Ajukan Kemitraan Working Group</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+
+                        <!-- Confirmation Box -->
+                        <div id="form-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm">
+                            <div class="font-bold flex items-center gap-2 mb-1">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-700"></i>
+                                <span data-i18n="fm_ok_t">Proposal Kemitraan Tercatat</span>
+                            </div>
+                            <p class="text-xs text-emerald-900" data-i18n="fm_ok_d">Terima kasih. Tim Working Group KOMETA Agromaritim akan meninjau profil Anda dan menghubungi untuk penjajakan klaster pilot.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 21: CLOSING EXECUTIVE FOOTER -->
+    <footer class="bg-slate-50 border-t border-slate-200 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-slate-200">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">KOMETA</span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-800">• AGROMARITIME ECOSYSTEM</span>
+                    </div>
+                    <p class="font-display font-bold text-lg sm:text-xl text-slate-900 max-w-2xl" data-i18n="ft_tag">
+                        MENGHUBUNGKAN ASET PRODUKTIF MENJADI NILAI EKONOMI BERKELANJUTAN.
+                    </p>
+                    <p class="text-sm text-slate-600 mt-1.5" data-i18n="ft_sub">
+                        Ekosistem agromaritim terintegrasi — dibangun melalui kemitraan, operasional disiplin, dan pasar yang terhubung.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-6 text-xs font-bold uppercase tracking-wider text-slate-600 no-print">
+                    <a href="#proposition" class="hover:text-slate-900">Proposition</a>
+                    <a href="#architecture" class="hover:text-slate-900">Agromaritime</a>
+                    <a href="#sectors" class="hover:text-slate-900">Sectors</a>
+                    <a href="#platforms" class="hover:text-slate-900">KOMETA Mart</a>
+                    <a href="#roadmap" class="hover:text-slate-900">Roadmap</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <span>© 2026 KOMETA Agromaritime Ecosystem. Master Ecosystem & Product Presentation.</span>
+                <span class="font-mono">Strategic Overview • December 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CAPABILITY DETAIL MODAL -->
+    <div id="cap-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 no-print" onclick="closeCapModal()">
+        <div class="bg-white rounded-3xl border border-slate-200 max-w-lg w-full p-7 shadow-elevated" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-4">
+                <span id="modal-cap-num" class="font-mono text-xs font-bold tracking-widest uppercase text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">01 / CAPABILITY</span>
+                <button onclick="closeCapModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Close modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <h3 id="modal-cap-title" class="font-display font-bold text-2xl text-slate-900 mb-1.5">GeoIntelligence</h3>
+            <p id="modal-cap-subtitle" class="text-sm font-semibold text-cyan-800 mb-4">Spatial data, land and asset intelligence</p>
+            <p id="modal-cap-desc" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                <strong class="text-slate-900 block mb-1" data-i18n="mod_t">Prinsip Arsitektur Modular:</strong>
+                <span data-i18n="mod_d">Kapabilitas ini diintegrasikan melalui mitra spesialis sesuai validasi kebutuhan proyek tanpa membebani belanja modal di awal.</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'id';
+        let currentSector = 'agri';
+
+        const i18n = {
+            id: {
+                brand_sub: "Ekosistem Agromaritim",
+                nav_prop: "Proposisi",
+                nav_arch: "Arsitektur Agromaritim",
+                nav_sec: "4 Sektor",
+                nav_cap: "KOMETA Mart & Platform",
+                nav_op: "Model & Tata Kelola",
+                nav_road: "Pilot & Roadmap",
+                nav_cta: "Bermitra",
+                hero_badge: "MASTER PRESENTATION • DES 2026",
+                hero_title: "KOMETA: Ekosistem Agromaritim Terintegrasi.",
+                hero_lead: "Menghubungkan aset produktif darat dan laut, produsen, teknologi, serta pasar dalam satu orkestrasi ekonomi.",
+                hero_sub: "KOMETA bertindak sebagai integrator ekosistem agromaritim—mengubah lahan pertanian, tambak, kapal perikanan, dan peternakan yang terfragmentasi menjadi sistem produksi terukur yang terhubung langsung ke permintaan industri tanpa harus memiliki seluruh aset secara mandiri.",
+                hero_btn1: "Lihat Arsitektur Agromaritim",
+                hero_btn2: "Prioritas Pilot: Jagung & Padi",
+                card_orch_t: "Orkestrator Ekosistem Agromaritim",
+                card_orch_mart: "Agregasi, verifikasi mutu, pengadaan (procurement), dan perdagangan B2B lintas sektor agromaritim.",
+                card_orch_quote: "“Mengorkestrasi ekosistem — tidak berupaya membangun setiap teknologi atau memiliki seluruh aset secara mandiri.”",
+                p1_t: "Aset Produktif Agromaritim",
+                p1_d: "Lahan pertanian, tambak budidaya, kapal perikanan, peternakan, fasilitas pengolahan, serta infrastruktur produktif darat dan pesisir.",
+                p2_t: "Operasional Terstandar",
+                p2_d: "Produsen yang terorganisir, struktur koperasi yang kuat, standar operasional baku (SOP), dan kinerja produksi yang terukur.",
+                p3_t: "Konektivitas Pasar",
+                p3_d: "Agregasi, pemrosesan pascapanen, pengadaan (procurement), distribusi rantai dingin & kering, serta hubungan pembeli industri.",
+                opp_t: "Sektor produktif agromaritim terhubung oleh rantai nilai — namun sering dikelola secara terpisah",
+                opp_sub: "Peluangnya bukan sekadar meningkatkan volume produksi di hulu, melainkan menyambungkan keseluruhan sistem operasional dan komersial dari lahan maupun laut hingga ke pembeli.",
+                g1_t: "Aset Terfragmentasi",
+                g1_d: "Lahan pertanian, tambak, dan aset produksi belum terpetakan dengan baik, kurang termanfaatkan, atau terputus.",
+                g2_t: "Produsen Terputus",
+                g2_d: "Petani, nelayan, pembudidaya, peternak, dan koperasi sering tidak memiliki sistem operasional yang terkoordinasi.",
+                g3_t: "Kesenjangan Teknologi",
+                g3_d: "Solusi teknologi tersedia, tetapi adopsi, integrasi, pemeliharaan, dan kontinuitas data masih menjadi kendala.",
+                g4_t: "Koneksi Pasar Lemah",
+                g4_d: "Perencanaan produksi, standar kualitas, agregasi, logistik, dan permintaan pembeli sering tidak selaras.",
+                arch_h: "Satu Ekosistem Agromaritim Terintegrasi",
+                arch_note: "Memisahkan sektor, solusi, kapabilitas, dan lini bisnis agar ekosistem mudah dipahami, dapat diskalakan, dan akuntabel secara komersial.",
+                arch_top_sub: "Orkestrasi Lintas Matra • Tata Kelola Koperasi • Standar Operasional • Integrasi Data & Mitra Spesialis",
+                pillar_agro: "PILAR AGRO (DARAT)",
+                pillar_maritime: "PILAR MARITIM (PERAIRAN)",
+                arch_s1: "Tanaman Pangan (Jagung, Padi) & Perkebunan",
+                arch_s2: "Udang, Ikan Tawar/Payau, Budidaya Laut & Rumput Laut",
+                arch_s3: "Intelijen Maritim, VMS Kapal, E-Logbook & Cold Chain",
+                arch_s4: "Unggas, Sapi Potong/Perah, Kambing, Domba",
+                arch_bottom_sub: "Satu lapisan komersial terpadu yang menghubungkan hasil produksi sektor Agro dan Maritim langsung ke pembeli industri, grosir, ritel, dan institusi.",
+                sec_h: "Portofolio Empat Sektor Produksi",
+                sec_sub: "Setiap sektor memiliki karakter risiko, kebutuhan teknologi, dan rantai nilai tersendiri—disatukan oleh standar operasional dan infrastruktur pasar KOMETA.",
+                tab_s1: "Tanaman Pangan & Perkebunan",
+                tab_s2: "Budidaya Perairan Terkelola",
+                tab_s3: "Perikanan Tangkap & Kapal",
+                tab_s4: "Sistem Peternakan Produktif",
+                mart_h: "KOMETA Mart: Menghubungkan Produksi Agromaritim ke Permintaan Pasar",
+                mart_sub: "Lapisan bisnis komersial mandiri yang terhubung ke seluruh empat sektor produksi—memfasilitasi marketplace B2B, pengadaan, agregasi, dan perdagangan terverifikasi.",
+                m1_t: "Pemasok & Produsen",
+                m1_d: "Petani, koperasi, nelayan, pembudidaya, peternak, pengolah (processors), dan pelaku UMKM.",
+                m2_t: "Pembeli & Offtaker",
+                m2_d: "Industri pengolahan pangan/pakan, pedagang grosir, ritel, institusi, dan konsumen akhir.",
+                m3_t: "Layanan Komersial",
+                m3_d: "Manajemen pesanan (order management), verifikasi pemasok, penjaminan mutu, dan pemenuhan logistik.",
+                m4_t: "Model Pendapatan",
+                m4_d: "Biaya transaksi (transaction fees), layanan pengadaan (procurement), serta margin agregasi dan distribusi.",
+                cap_h: "Delapan Kapabilitas Inti Penggerak Ekosistem",
+                cap_sub: "Kapabilitas strategis modular—bukan delapan produk yang wajib dibangun sekaligus sebelum peluncuran, melainkan diaktifkan sesuai kebutuhan proyek. Klik kartu untuk detail.",
+                op_h: "KOMETA adalah Integrator — Spesialis Menghadirkan Teknologi Spesialis",
+                op_sub: "Bangun apa yang menjadi diferensiasi utama KOMETA. Integrasikan perangkat yang sudah teruji. Bermitra atau white-label di mana kapabilitas spesialis sudah tersedia.",
+                op1: "Desain proyek, orkestrasi mitra, koordinasi koperasi & aset, serta pengawasan operasional menyeluruh.",
+                op2: "Perangkat keras, software, sensor IoT, GIS, model AI, konektivitas, dan pemeliharaan teknis.",
+                op3: "Organisasi produsen, koordinasi anggota, operasional lapangan lokal, dan tata kelola yang transparan.",
+                op4: "Pemasok sarana produksi (input), fasilitas pengolahan, logistik, pembeli (offtakers), dan distribusi.",
+                sv_h: "Satu Ekosistem Agromaritim. Nilai Nyata bagi Setiap Partisipan.",
+                sv1_t: "Pemilik Aset (Asset Owners)",
+                sv1_d: "Visibilitas aset, optimalisasi pemanfaatan, mitra operator terpercaya, dan kinerja aset terukur.",
+                sv2_t: "Petani, Nelayan & Produsen",
+                sv2_d: "Koordinasi lebih baik, akses input berkualitas, dukungan operasional, dan kepastian akses pasar.",
+                sv3_t: "Koperasi (Cooperatives)",
+                sv3_d: "Layanan anggota lebih baik, tata kelola lebih kuat, dukungan data, dan daya tawar kolektif.",
+                sv4_t: "Industri & Pembeli",
+                sv4_d: "Pasokan lebih andal, ketertelusuran (traceability), kualitas terstandar, dan visibilitas pengadaan.",
+                sv5_t: "Penyedia Teknologi",
+                sv5_d: "Saluran distribusi terstruktur, implementasi lapangan, integrasi, dan peluang layanan berulang.",
+                sv6_t: "Mitra Modal (Capital Partners)",
+                sv6_d: "Proyek terkurasi, data transparan, pemantauan ketat, dan kesiapan investasi (investment readiness).",
+                bm_h: "Enam Aliran Pendapatan Modular",
+                bm_sub: "Diaktifkan hanya ketika nilai telah tercipta. Setiap proyek hanya menggunakan lini pendapatan yang sesuai dengan kontrak dan peran operasionalnya.",
+                bm1: "Studi kelayakan, penilaian lahan/aset, persiapan proyek, dan jasa pengembangan.",
+                bm2: "Biaya manajemen aset, koperasi, produksi, dan operasional lapangan.",
+                bm3: "Margin implementasi, integrasi sistem, lisensi, distribusi, dan pemeliharaan.",
+                bm4: "Komisi marketplace, layanan pengadaan (procurement), agregasi, dan logistik.",
+                bm5: "Pendapatan layanan pengolahan, penyimpanan (storage), penanganan, dan infrastruktur.",
+                bm6: "Layanan analitik, pemantauan, pelaporan, dan informasi intelijen premium.",
+                gov_h: "Peran Jelas & Ekonomi Transparan",
+                gov_sub: "Karena ekosistem mencakup layanan koperasi, manajemen aset, distribusi input, dan perdagangan, setiap peran diatur dengan tata kelola tegas.",
+                gov1_t: "Pemisahan Peran (Role Separation)",
+                gov1_d: "Kontrak, hak keputusan, pembukuan, dan pelaporan terpisah untuk manajemen koperasi, operasional, trading, dan marketplace.",
+                gov2_t: "Penetapan Harga Transparan",
+                gov2_d: "Keterbukaan penuh atas biaya layanan, komisi, margin input, potongan kualitas, harga pembeli, dan syarat pembayaran.",
+                gov3_t: "Hak Data & Kemitraan",
+                gov3_d: "Kejelasan kepemilikan data, persetujuan (consent), akses API, HAKI, SLA, eksklusivitas, dan hak keluar (exit rights).",
+                pil_h: "Mulai dengan Agribisnis: Jagung & Padi",
+                pil_sub: "Ekosistem tetap bervisi agromaritim, namun proyek percontohan pertama secara strategis difokuskan pada komoditas pangan utama (Jagung & Padi) menggunakan model komersial praktis tanpa harus memiliki seluruh rantai nilai.",
+                pil_corn: "Perencanaan produksi, koordinasi petani & koperasi, pengeringan (drying), kontrol mutu, dan penyerapan industri.",
+                pil_rice: "Perencanaan produksi, panen & pascapanen, penggilingan (milling), kontrol mutu, dan distribusi pasar.",
+                pil_rev: "Biaya persiapan proyek • Biaya manajemen operasional • Biaya layanan pasar / pengadaan terkontrak.",
+                pil_diag: "MODEL KOMERSIAL PILOT — KOLABORASI EMPAT PIHAK",
+                pn1_t: "Pemilik Lahan / Sponsor",
+                pn1_d: "Menyediakan akses lahan produktif atau mandat pelaksanaan proyek.",
+                pn2_d: "Mempersiapkan, mengoordinasikan, dan memantau kinerja proyek secara menyeluruh.",
+                pn3_t: "Koperasi & Petani",
+                pn3_d: "Mengorganisir petani dan eksekusi lokal; memegang hak transparan atas produksi & penjualan.",
+                pn4_t: "Pembeli / Offtaker",
+                pn4_d: "Menetapkan standar kualitas, volume kebutuhan, dan syarat pembelian terkontrak.",
+                rd_h: "Buktikan Satu Model Operasional Sebelum Mereplikasi Lintas Sektor",
+                rd_sub: "Peta jalan bertahap mencegah luasnya cakupan ekosistem agromaritim berubah menjadi kompleksitas eksekusi.",
+                ph1: "Validasi satu klaster pertanian, akses lahan & petani, permintaan pembeli, pembayar, dan unit economics.",
+                ph2: "Operasikan proyek jagung dan padi dengan ruang lingkup jelas, kontrak, baseline, dan pengukuran ketat.",
+                ph3: "Perluas ke klaster tambahan serta standarisasi FarmOS, sistem data, dan playbook kemitraan.",
+                ph4: "Masuk ke perkebunan lalu sektor maritim & peternakan menggunakan kapabilitas bersama yang telah teruji.",
+                gt1: "1. Akses Legal Terverifikasi",
+                gt2: "2. Pembayar Berkomitmen",
+                gt3: "3. Komitmen Pembeli",
+                gt4: "4. Ekonomi Produsen Positif",
+                gt5: "5. Kontribusi KOMETA Positif",
+                kpi_h: "Mengukur Dampak Ekonomi — Bukan Sekadar Adopsi Teknologi",
+                k1: "Hasil panen per hektar • Tingkat susut panen • Kualitas produksi",
+                k2: "Pendapatan bersih produsen • Efisiensi biaya input • Siklus pembayaran",
+                k3: "Luas area/aset terkelola • Ketepatan waktu aktivitas • Varians biaya",
+                k4: "Volume terjual • Tingkat penerimaan mutu • Retensi pembeli",
+                k5: "Pendapatan per proyek • Biaya langsung • Margin kontribusi",
+                k6: "Jumlah anggota aktif • Utilisasi aset • Proyek yang dapat direplikasi",
+                pt_h: "Bangun Ekosistem Agromaritim Bersama Mitra Proyek yang Tepat",
+                pt_sub: "KOMETA membuka kemitraan strategis dengan pihak yang menghadirkan aset produktif, kapasitas produksi, teknologi spesialis, akses pasar, dan permodalan.",
+                pt1_t: "Mitra Aset & Lahan (Asset & Land Partners)",
+                pt1_d: "Lahan terverifikasi, tambak, fasilitas pengolahan, dan akses lokasi proyek.",
+                pt2_t: "Koperasi & Produsen (Cooperatives & Producers)",
+                pt2_d: "Kelompok tani, nelayan, pembudidaya, peternak, kepemimpinan lokal, dan kapasitas operasional.",
+                pt3_t: "Mitra Teknologi (Technology Partners)",
+                pt3_d: "GIS, drone, AI, sensor IoT, sistem manajemen agromaritim, dan dukungan teknis.",
+                pt4_t: "Mitra Industri & Offtaker",
+                pt4_d: "Pemasok sarana produksi, pabrik pengolahan, pembeli hasil panen, dan jaringan distribusi.",
+                pt5_t: "Mitra Modal & Institusi",
+                pt5_d: "Sponsor proyek, investor, pemerintah, dan institusi pembangunan.",
+                fm_h: "Inisiasi Kelompok Kerja Proyek",
+                fm_sub: "Langkah berikutnya: memilih satu klaster pilot dan membentuk kelompok kerja proyek lintas fungsi. Sampaikan profil kemitraan Anda.",
+                fm_name: "Nama Lengkap *",
+                fm_org: "Institusi / Perusahaan *",
+                fm_email: "Email Kerja *",
+                fm_role: "Kategori Kemitraan *",
+                fm_sec: "Fokus Sektor Agromaritim",
+                fm_msg: "Ringkasan Potensi Kolaborasi / Lokasi Klaster",
+                fm_btn: "Ajukan Kemitraan Working Group",
+                fm_ok_t: "Proposal Kemitraan Tercatat",
+                fm_ok_d: "Terima kasih. Tim Working Group KOMETA Agromaritim akan meninjau profil Anda dan menghubungi untuk penjajakan klaster pilot.",
+                ft_tag: "MENGHUBUNGKAN ASET PRODUKTIF MENJADI NILAI EKONOMI BERKELANJUTAN.",
+                ft_sub: "Ekosistem agromaritim terintegrasi — dibangun melalui kemitraan, operasional disiplin, dan pasar yang terhubung.",
+                mod_t: "Prinsip Arsitektur Modular:",
+                mod_d: "Kapabilitas ini diintegrasikan melalui mitra spesialis sesuai validasi kebutuhan proyek tanpa membebani belanja modal di awal."
+            },
+            en: {
+                brand_sub: "Agromaritime Ecosystem",
+                nav_prop: "Proposition",
+                nav_arch: "Agromaritime Architecture",
+                nav_sec: "4 Sectors",
+                nav_cap: "KOMETA Mart & Platforms",
+                nav_op: "Operating Model",
+                nav_road: "Pilot & Roadmap",
+                nav_cta: "Partner With Us",
+                hero_badge: "MASTER PRESENTATION • DEC 2026",
+                hero_title: "KOMETA: Integrated Agromaritime Ecosystem.",
+                hero_lead: "Connecting productive land and marine assets, people, technology, and markets into one economic orchestration.",
+                hero_sub: "KOMETA acts as an agromaritime ecosystem integrator—turning fragmented farmland, aquaculture ponds, fishing vessels, and livestock operations into measurable production systems connected directly to industrial demand without owning every asset.",
+                hero_btn1: "Explore Agromaritime Architecture",
+                hero_btn2: "Pilot Priority: Corn & Rice",
+                card_orch_t: "Agromaritime Ecosystem Orchestrator",
+                card_orch_mart: "Aggregation, quality verification, procurement, and B2B trade across all agromaritime sectors.",
+                card_orch_quote: "“Orchestrate the ecosystem — do not attempt to build every technology or own every asset.”",
+                p1_t: "Productive Agromaritime Assets",
+                p1_d: "Land, ponds, vessels, farms, processing facilities, and productive terrestrial and coastal infrastructure.",
+                p2_t: "Disciplined Operations",
+                p2_d: "Organized producers, strong cooperative structures, operational standards (SOPs), and measurable performance.",
+                p3_t: "Market Connectivity",
+                p3_d: "Aggregation, post-harvest processing, procurement, cold & dry chain distribution, and industrial buyer relationships.",
+                opp_t: "Productive agromaritime sectors are connected by value chains — but often managed in silos",
+                opp_sub: "The opportunity is not only to improve upstream production, but to connect the full operating and commercial system from land and sea to buyers.",
+                g1_t: "Fragmented Assets",
+                g1_d: "Farmland, ponds, and production assets are under-mapped, underutilized, or disconnected.",
+                g2_t: "Disconnected Producers",
+                g2_d: "Farmers, fishers, aquaculturists, breeders, and cooperatives often lack coordinated operating systems.",
+                g3_t: "Technology Gaps",
+                g3_d: "Solutions exist, but adoption, integration, maintenance, and data continuity remain challenges.",
+                g4_t: "Weak Market Linkages",
+                g4_d: "Production planning, quality standards, aggregation, logistics, and buyer demand are not always aligned.",
+                arch_h: "One Integrated Agromaritime Ecosystem",
+                arch_note: "Separating sectors, solutions, capabilities, and business lines keeps the ecosystem understandable, scalable, and commercially accountable.",
+                arch_top_sub: "Cross-Domain Orchestration • Cooperative Governance • Operational Standards • Data & Partner Integration",
+                pillar_agro: "AGRO PILLAR (TERRESTRIAL)",
+                pillar_maritime: "MARITIME PILLAR (MARINE & WATER)",
+                arch_s1: "Food Crops (Corn, Rice) & Plantation",
+                arch_s2: "Shrimp, Freshwater/Brackish, Marine & Seaweed",
+                arch_s3: "Maritime Intelligence, Vessel VMS, E-Logbook & Cold Chain",
+                arch_s4: "Poultry, Beef & Dairy Cattle, Goat, Sheep",
+                arch_bottom_sub: "One unified commercial layer connecting Agro and Maritime production directly to industrial buyers, wholesalers, retailers, and institutions.",
+                sec_h: "Four Agromaritime Production Sectors",
+                sec_sub: "Each sector carries distinct production risks, technology needs, and value chains—unified by KOMETA's operating standards and market infrastructure.",
+                tab_s1: "Food Crops & Plantation",
+                tab_s2: "Managed Water-Based Production",
+                tab_s3: "Capture Operations & Vessels",
+                tab_s4: "Productive Animal Systems",
+                mart_h: "KOMETA Mart: Connecting Agromaritime Production to Demand",
+                mart_sub: "A standalone commercial business layer connected to all four sectors—enabling B2B marketplace, procurement, aggregation, and verified trade.",
+                m1_t: "Sellers & Producers",
+                m1_d: "Farmers, cooperatives, fishers, aquaculturists, breeders, processors, and UMKM.",
+                m2_t: "Buyers & Offtakers",
+                m2_d: "Food/feed processors, wholesalers, retailers, institutions, and end consumers.",
+                m3_t: "Commercial Services",
+                m3_d: "Order management, supplier verification, quality assurance, and logistics fulfillment.",
+                m4_t: "Revenue Model",
+                m4_d: "Transaction fees, procurement services, and aggregation & distribution margins.",
+                cap_h: "Eight Core Platforms Powering the Ecosystem",
+                cap_sub: "Modular strategic capabilities—not eight products that must all be built before launch, but activated per project validation. Click any card for details.",
+                op_h: "KOMETA is the Integrator — Specialists Deliver Specialist Technology",
+                op_sub: "Build what differentiates KOMETA. Integrate proven tools. Partner or white-label where specialist capability already exists.",
+                op1: "Project design, partner orchestration, cooperative & asset coordination, and operations oversight.",
+                op2: "Devices, software, IoT sensors, GIS, AI models, connectivity, and technical maintenance.",
+                op3: "Producer organization, member coordination, local field operations, and transparent governance.",
+                op4: "Input suppliers, processing facilities, logistics, offtakers, and distribution networks.",
+                sv_h: "One Agromaritime Ecosystem. Tangible Value for Every Participant.",
+                sv1_t: "Asset Owners",
+                sv1_d: "Asset visibility, utilization optimization, trusted operating partner, and measurable asset performance.",
+                sv2_t: "Farmers, Fishers & Producers",
+                sv2_d: "Better coordination, access to quality inputs, operational support, and reliable market access.",
+                sv3_t: "Cooperatives",
+                sv3_d: "Better member services, stronger governance, data support, and collective bargaining power.",
+                sv4_t: "Industry & Buyers",
+                sv4_d: "More reliable supply, traceability, standardized quality, and procurement visibility.",
+                sv5_t: "Tech Providers",
+                sv5_d: "Structured distribution channel, field deployment, integration, and recurring service opportunities.",
+                sv6_t: "Capital Partners",
+                sv6_d: "Curated projects, transparent data, close monitoring, and investment readiness.",
+                bm_h: "Six Modular Revenue Streams",
+                bm_sub: "Activated only when value is delivered. Each project uses only the revenue lines that fit its contract and operating role.",
+                bm1: "Feasibility studies, land/asset assessment, project preparation, and development services.",
+                bm2: "Asset, cooperative, production, and field operational management fees.",
+                bm3: "Implementation, system integration, licensing, distribution, and maintenance margins.",
+                bm4: "Marketplace commissions, procurement services, aggregation, and logistics.",
+                bm5: "Processing, storage, handling, and infrastructure service revenue.",
+                bm6: "Analytics, monitoring, reporting, and premium intelligence services.",
+                gov_h: "Clear Roles & Transparent Economics",
+                gov_sub: "Because the ecosystem spans cooperative services, asset management, input distribution, and trading, every role is strictly governed.",
+                gov1_t: "Role Separation",
+                gov1_d: "Separate contracts, decision rights, accounts, and reporting for cooperative management, operations, trading, and marketplace.",
+                gov2_t: "Transparent Pricing",
+                gov2_d: "Full disclosure of service fees, commissions, input margins, quality deductions, buyer prices, and settlement terms.",
+                gov3_t: "Data & Partner Rights",
+                gov3_d: "Clear data ownership, consent, API access, IP, SLAs, exclusivity, and exit rights.",
+                pil_h: "Start with Agribusiness: Corn & Rice",
+                pil_sub: "The ecosystem remains agromaritime, while the first pilot is strategically focused on core food crops (Corn & Rice) using a practical commercial model without owning the entire value chain.",
+                pil_corn: "Production planning, farmer & cooperative coordination, drying, quality control, and industrial offtake.",
+                pil_rice: "Production planning, harvest & post-harvest, milling, quality control, and market distribution.",
+                pil_rev: "Project preparation fee • Management fee • Contracted market / procurement service fee.",
+                pil_diag: "PILOT COMMERCIAL MODEL — FOUR-PARTY COLLABORATION",
+                pn1_t: "Land / Sponsor",
+                pn1_d: "Provides productive land access or project execution mandate.",
+                pn2_d: "Prepares, coordinates, and monitors project performance end-to-end.",
+                pn3_t: "Cooperative & Farmers",
+                pn3_d: "Organizes farmers and local execution; retains transparent rights over production & sales.",
+                pn4_t: "Buyer / Offtaker",
+                pn4_d: "Defines quality standards, volume requirements, and contracted purchasing terms.",
+                rd_h: "Prove One Operating Model Before Replicating Across Sectors",
+                rd_sub: "A stage-gated roadmap prevents agromaritime ecosystem breadth from becoming execution complexity.",
+                ph1: "Validate one agriculture cluster, land & farmer access, buyer demand, payer, and unit economics.",
+                ph2: "Operate corn and rice projects with clear scope, contracts, baseline, and rigorous measurement.",
+                ph3: "Expand to additional clusters and standardize FarmOS, data systems, and partner playbooks.",
+                ph4: "Enter plantation and then maritime & livestock sectors using proven shared capabilities.",
+                gt1: "1. Legal Access",
+                gt2: "2. Committed Payer",
+                gt3: "3. Buyer Commitment",
+                gt4: "4. Positive Producer Economics",
+                gt5: "5. Positive KOMETA Contribution",
+                kpi_h: "Measure Economic Outcomes — Not Just Technology Deployment",
+                k1: "Yield per hectare • Crop loss rate • Production quality",
+                k2: "Producer net income • Input cost efficiency • Payment cycle",
+                k3: "Area/assets managed • On-time activities • Cost variance",
+                k4: "Volume sold • Quality acceptance rate • Buyer retention",
+                k5: "Revenue per project • Direct cost • Contribution margin",
+                k6: "Active members • Asset utilization • Repeatable projects",
+                pt_h: "Build the Agromaritime Ecosystem with the Right Project Partners",
+                pt_sub: "KOMETA seeks strategic partners bringing productive assets, production capacity, specialist technology, market access, and capital.",
+                pt1_t: "Asset & Land Partners",
+                pt1_d: "Verified land, ponds, processing facilities, and project site access.",
+                pt2_t: "Cooperatives & Producers",
+                pt2_d: "Farmer, fisher, aquaculturist, and breeder groups, local leadership, and operating capacity.",
+                pt3_t: "Technology Partners",
+                pt3_d: "GIS, drone, AI, IoT sensors, agromaritime management systems, and technical support.",
+                pt4_t: "Industry & Offtakers",
+                pt4_d: "Input suppliers, processors, harvest buyers, and distribution networks.",
+                pt5_t: "Capital & Institutional Partners",
+                pt5_d: "Project sponsors, investors, government, and development institutions.",
+                fm_h: "Initiate Project Working Group",
+                fm_sub: "Next step: select one pilot cluster and form a cross-functional project working group. Share your partnership profile below.",
+                fm_name: "Full Name *",
+                fm_org: "Institution / Company *",
+                fm_email: "Work Email *",
+                fm_role: "Partnership Category *",
+                fm_sec: "Agromaritime Sector Focus",
+                fm_msg: "Collaboration Summary / Cluster Location",
+                fm_btn: "Submit Working Group Inquiry",
+                fm_ok_t: "Partnership Inquiry Recorded",
+                fm_ok_d: "Thank you. The KOMETA Agromaritime Working Group will review your profile and reach out to discuss pilot cluster collaboration.",
+                ft_tag: "CONNECTING PRODUCTIVE ASSETS TO LASTING ECONOMIC VALUE.",
+                ft_sub: "An integrated agromaritime ecosystem — built through partnerships, disciplined operations and connected markets.",
+                mod_t: "Modular Architecture Principle:",
+                mod_d: "Integrated via specialist partners based on project validation needs without heavy upfront CapEx."
+            }
+        };
+
+        const sectorDetails = {
+            agri: {
+                domainBadge: "MATRA DARAT • AGRO SECTOR 01",
+                domainColor: "emerald",
+                title: {
+                    id: "Agribusiness — Pertanian Tanaman Pangan & Perkebunan",
+                    en: "Agribusiness — Agriculture & Plantation"
+                },
+                lead: {
+                    id: "Prioritas eksekusi pertama: membangun model operasional yang dapat direplikasi untuk tanaman pangan (Jagung & Padi), lalu diperluas ke perkebunan.",
+                    en: "First execution priority: build a repeatable operating model for food crops (Corn & Rice), then extend to plantation."
+                },
+                c1Title: { id: "Komoditas Pangan & Perkebunan", en: "Food Crops & Plantation" },
+                c1List: {
+                    id: [
+                        "Tanaman Pangan: Padi, Jagung, Singkong",
+                        "Hortikultura, Sayuran & Buah-buahan",
+                        "Perkebunan Utama: Kelapa Sawit, Kelapa, Tebu",
+                        "Komoditas Bernilai Tinggi: Kopi, Kakao, Karet"
+                    ],
+                    en: [
+                        "Food Crops: Rice, Corn, Cassava",
+                        "Horticulture, Vegetables & Fruits",
+                        "Plantation: Oil Palm, Coconut, Sugarcane",
+                        "High-Value Crops: Coffee, Cocoa, Rubber"
+                    ]
+                },
+                c2Title: { id: "Solusi Inti", en: "Core Solutions" },
+                c2List: {
+                    id: [
+                        "Land & Soil Intelligence (Pemetaan & Kesuburan)",
+                        "Crop & Plantation Intelligence",
+                        "Farm Management System",
+                        "Precision Agriculture"
+                    ],
+                    en: [
+                        "Land & Soil Intelligence",
+                        "Crop & Plantation Intelligence",
+                        "Farm Management System",
+                        "Precision Agriculture"
+                    ]
+                },
+                c3Title: { id: "Prioritas Pilot & Fokus Eksekusi", en: "Pilot Priority & Execution Focus" },
+                c3Text: {
+                    id: "Jagung & Padi menjadi pilot pertama KOMETA: perencanaan produksi terintegrasi, koordinasi koperasi petani, pengeringan/penggilingan, serta kontrak penyerapan pembeli industri.",
+                    en: "Corn & Rice serve as KOMETA's first pilot: integrated production planning, farmer cooperative coordination, drying/milling, and industrial buyer linkage."
+                }
+            },
+            aqua: {
+                domainBadge: "MATRA PERAIRAN • MARITIME SECTOR 02",
+                domainColor: "cyan",
+                title: {
+                    id: "Aquaculture — Budidaya Perairan Terkelola",
+                    en: "Aquaculture — Managed Water-Based Production"
+                },
+                lead: {
+                    id: "Sektor operasional tersendiri dengan risiko biologis, kebutuhan pemantauan kualitas air, dan rantai nilai yang spesifik.",
+                    en: "A distinct operating sector with its own biological risks, water intelligence requirements, and value chain."
+                },
+                c1Title: { id: "Sub-Sektor Budidaya", en: "Aquaculture Sub-Sectors" },
+                c1List: {
+                    id: [
+                        "Budidaya Udang (Shrimp)",
+                        "Ikan Air Tawar (Freshwater Fish)",
+                        "Budidaya Air Payau (Brackish-water)",
+                        "Budidaya Laut (Marine) & Rumput Laut (Seaweed)"
+                    ],
+                    en: [
+                        "Shrimp Farming",
+                        "Freshwater Fish",
+                        "Brackish-water Aquaculture",
+                        "Marine Aquaculture & Seaweed"
+                    ]
+                },
+                c2Title: { id: "Solusi Inti", en: "Core Solutions" },
+                c2List: {
+                    id: [
+                        "Aquaculture Management System",
+                        "Pond & Water Quality Intelligence",
+                        "Smart Feeding Optimization",
+                        "Seedstock Management (Manajemen Benih)"
+                    ],
+                    en: [
+                        "Aquaculture Management",
+                        "Pond & Water Intelligence",
+                        "Smart Feeding",
+                        "Seedstock Management"
+                    ]
+                },
+                c3Title: { id: "Penciptaan Nilai & Pendekatan", en: "Value Creation & Approach" },
+                c3Text: {
+                    id: "Meningkatkan produktivitas tambak, efisiensi pakan & energi, mutu panen, dan akses pasar. Integrasi teknologi dipimpin mitra spesialis; seleksi proyek mengikuti validasi komersial & operasional.",
+                    en: "Pond productivity, input & energy efficiency, harvest quality, and market access. Partner-led technology integration; project selection follows commercial and operational validation."
+                }
+            },
+            fish: {
+                domainBadge: "MATRA LAUT • MARITIME SECTOR 03",
+                domainColor: "cyan",
+                title: {
+                    id: "Capture Fisheries — Intelijen Nelayan, Kapal & Tangkapan",
+                    en: "Capture Fisheries — Intelligence for Fishermen, Vessels & Catch"
+                },
+                lead: {
+                    id: "Berfokus pada operasi penangkapan ikan di laut dan intelijen maritim, dikelola terpisah dari sektor budidaya perairan.",
+                    en: "Focused on capture operations and maritime intelligence, managed separately from aquaculture."
+                },
+                c1Title: { id: "Intelijen Penangkapan & Kapal", en: "Fishing & Vessel Intelligence" },
+                c1List: {
+                    id: [
+                        "Kondisi Laut, Cuaca, Arus & Suhu Permukaan Laut",
+                        "Deteksi Ikan & Sonar (Fish Finding)",
+                        "Vessel Intelligence / Vessel Monitoring System (VMS)",
+                        "Electronic Logbook & Ketertelusuran Tangkapan"
+                    ],
+                    en: [
+                        "Ocean Conditions, Weather, Currents & Sea Temperature",
+                        "Fish Finding & Sonar",
+                        "Vessel Intelligence / VMS",
+                        "Electronic Logbook & Catch Traceability"
+                    ]
+                },
+                c2Title: { id: "Koneksi Pasar & Rantai Dingin", en: "Market & Cold Chain Connection" },
+                c2List: {
+                    id: [
+                        "Koordinasi Pendaratan Ikan (Landing Coordination)",
+                        "Rantai Dingin (Cold Chain) & Agregasi Hasil Laut",
+                        "Konektivitas Langsung ke Pengolah & Pembeli"
+                    ],
+                    en: [
+                        "Landing Coordination",
+                        "Cold Chain & Catch Aggregation",
+                        "Processor & Buyer Connectivity"
+                    ]
+                },
+                c3Title: { id: "Peran Orkestrasi KOMETA", en: "KOMETA Orchestration Role" },
+                c3Text: {
+                    id: "KOMETA mengoordinasikan ekosistem pelabuhan/koperasi nelayan dan pembeli; penyedia spesialis maritim memasok perangkat kapal, perangkat lunak, dan layanan teknis.",
+                    en: "KOMETA coordinates the ecosystem; specialist marine providers supply vessel devices, software, and technical maintenance services."
+                }
+            },
+            live: {
+                domainBadge: "MATRA DARAT • AGRO SECTOR 04",
+                domainColor: "emerald",
+                title: {
+                    id: "Livestock — Sistem Peternakan Produktif",
+                    en: "Livestock — Productive Animal Systems"
+                },
+                lead: {
+                    id: "Sektor yang dapat diskalakan berbasis disiplin operasional kandang, kesehatan hewan, efisiensi pakan, dan konektivitas pasar.",
+                    en: "A scalable sector built around operational discipline, animal health, feed efficiency, and market connectivity."
+                },
+                c1Title: { id: "Sub-Sektor Peternakan", en: "Livestock Sub-Sectors" },
+                c1List: {
+                    id: [
+                        "Unggas: Broiler, Layer, dan Pembibitan (Breeding)",
+                        "Sapi Potong (Beef Cattle) & Sapi Perah (Dairy)",
+                        "Kambing & Domba (Goat & Sheep)",
+                        "Sistem Peternakan Terintegrasi (Integrated Livestock)"
+                    ],
+                    en: [
+                        "Poultry: Broiler, Layer & Breeding",
+                        "Beef Cattle & Dairy",
+                        "Goat & Sheep",
+                        "Integrated Livestock"
+                    ]
+                },
+                c2Title: { id: "Solusi Inti", en: "Core Solutions" },
+                c2List: {
+                    id: [
+                        "Poultry & Livestock Management System",
+                        "RFID & Pelacakan Ternak (Animal Tracking)",
+                        "Manajemen Pakan & Pemantauan Kesehatan",
+                        "Farm Automation"
+                    ],
+                    en: [
+                        "Poultry & Livestock Management",
+                        "RFID & Tracking",
+                        "Feed, Health & Farm Automation"
+                    ]
+                },
+                c3Title: { id: "Penciptaan Nilai & Strategi Teknologi", en: "Value Creation & Tech Strategy" },
+                c3Text: {
+                    id: "Kinerja produksi, pemantauan pakan & kesehatan, ketertelusuran, pemrosesan, dan akses pembeli. Teknologi dipilih berdasarkan use-case dan kapabilitas mitra—bukan dibangun dari nol secara default.",
+                    en: "Production performance, feed and health monitoring, traceability, processing, and buyers. Technology is selected by use case and partner capability — not built from scratch by default."
+                }
+            }
+        };
+
+        const capabilities = [
+            {
+                num: "01",
+                name: "GeoIntelligence",
+                sub: { id: "Data spasial, pemetaan lahan & intelijen aset", en: "Spatial data, land and asset intelligence" },
+                desc: {
+                    id: "Pemetaan batas lahan pertanian dan tambak, analisis kesesuaian tanah/perairan, serta inventarisasi spasial aset produktif untuk memastikan validitas legal dan potensi hasil.",
+                    en: "Farmland and pond boundary mapping, soil/water suitability analysis, and spatial asset inventory to ensure legal validity and yield potential."
+                }
+            },
+            {
+                num: "02",
+                name: "Aerial Intelligence",
+                sub: { id: "Layanan drone dan pemantauan udara", en: "Drone and aerial data services" },
+                desc: {
+                    id: "Survei fotogrametri resolusi tinggi, pemantauan kesehatan tanaman (NDVI), serta pengawasan area luas secara cepat dan akurat menggunakan armada drone mitra spesialis.",
+                    en: "High-resolution photogrammetry surveys, crop health monitoring (NDVI), and rapid wide-area surveillance utilizing specialist partner drone fleets."
+                }
+            },
+            {
+                num: "03",
+                name: "AI Intelligence",
+                sub: { id: "Analitik, prediksi & dukungan keputusan", en: "Analytics, prediction and decision support" },
+                desc: {
+                    id: "Model prediktif untuk estimasi hasil panen, deteksi dini risiko hama/penyakit, optimasi jadwal tanam/tebar, dan rekomendasi berbasis data bagi manajer proyek.",
+                    en: "Predictive models for yield estimation, early pest/disease risk detection, planting/stocking schedule optimization, and data-driven decision support."
+                }
+            },
+            {
+                num: "04",
+                name: "FarmOS",
+                sub: { id: "Sistem manajemen operasional spesifik sektor", en: "Sector-specific operational management" },
+                desc: {
+                    id: "Sistem operasi lapangan untuk mencatat aktivitas budidaya, distribusi sarana produksi, kepatuhan SOP koperasi, dan pelaporan kinerja harian secara terstandar.",
+                    en: "Field operating system to track cultivation activities, input distribution, cooperative SOP compliance, and standardized daily performance reporting."
+                }
+            },
+            {
+                num: "05",
+                name: "IoT Network",
+                sub: { id: "Sensor, perangkat & infrastruktur terhubung", en: "Sensors, devices and connected infrastructure" },
+                desc: {
+                    id: "Integrasi sensor cuaca mikro, kelembaban tanah, kualitas air tambak, VMS kapal perikanan, dan pelacakan RFID ternak yang terhubung langsung ke pusat data.",
+                    en: "Integration of micro-weather sensors, soil moisture, pond water quality, fishing vessel VMS, and livestock RFID tracking connected to the data hub."
+                }
+            },
+            {
+                num: "06",
+                name: "AgroIndustry",
+                sub: { id: "Pengolahan & infrastruktur rantai nilai", en: "Processing and value-chain infrastructure" },
+                desc: {
+                    id: "Konektivitas dengan fasilitas pengeringan (drying), penggilingan (milling), rantai dingin (cold chain), pergudangan, dan fasilitas pengolahan pascapanen.",
+                    en: "Connectivity with drying, milling, cold chain, warehousing, and post-harvest processing facilities to preserve quality and capture value."
+                }
+            },
+            {
+                num: "07",
+                name: "KOMETA Market",
+                sub: { id: "Marketplace komersial dan perdagangan B2B", en: "Commercial marketplace and trade" },
+                desc: {
+                    id: "Platform transaksi B2B yang menghubungkan hasil panen dan tangkapan teragregasi dari koperasi langsung ke pembeli industri, grosir, dan institusi.",
+                    en: "B2B transaction platform connecting aggregated harvest and catch from cooperatives directly to industrial buyers, wholesalers, and institutions."
+                }
+            },
+            {
+                num: "08",
+                name: "Investment Intelligence",
+                sub: { id: "Persiapan proyek dan dukungan investasi", en: "Project preparation and investment support" },
+                desc: {
+                    id: "Penyusunan studi kelayakan, pemodelan unit economics, pemantauan risiko transparan, dan pelaporan kesiapan investasi bagi sponsor serta mitra modal.",
+                    en: "Feasibility structuring, unit economics modeling, transparent risk monitoring, and investment-readiness reporting for sponsors and capital partners."
+                }
+            }
+        ];
+
+        function renderSector(key) {
+            const s = sectorDetails[key];
+            const lang = currentLang;
+            const isCyan = s.domainColor === 'cyan';
+            const badgeClass = isCyan
+                ? 'text-cyan-800 bg-cyan-50 border-cyan-200'
+                : 'text-emerald-800 bg-emerald-50 border-emerald-200';
+            const dotClass = isCyan ? 'bg-cyan-700' : 'bg-emerald-700';
+            const boxBgClass = isCyan
+                ? 'bg-cyan-50/60 border-cyan-200/80'
+                : 'bg-emerald-50/60 border-emerald-200/80';
+
+            const list1 = s.c1List[lang].map(item => `
+                <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <span class="w-1.5 h-1.5 rounded-full ${dotClass} mt-2 shrink-0"></span>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            const list2 = s.c2List[lang].map(item => `
+                <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 mt-2 shrink-0"></span>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('sector-panel').innerHTML = `
+                <div class="mb-8 pb-6 border-b border-slate-200/90">
+                    <span class="inline-block font-mono text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border ${badgeClass} mb-3">
+                        ${s.domainBadge}
+                    </span>
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-2">${s.title[lang]}</h3>
+                    <p class="text-sm sm:text-base text-slate-600 max-w-3xl">${s.lead[lang]}</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                        <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">${s.c1Title[lang]}</h4>
+                        <ul class="space-y-2.5">${list1}</ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                        <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">${s.c2Title[lang]}</h4>
+                        <ul class="space-y-2.5">${list2}</ul>
+                    </div>
+                    <div class="${boxBgClass} p-6 rounded-2xl border flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-800 mb-3">${s.c3Title[lang]}</h4>
+                            <p class="text-sm text-slate-800 leading-relaxed font-medium">${s.c3Text[lang]}</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between font-mono text-[11px] font-bold text-slate-600">
+                            <span>KOMETA AGROMARITIM</span>
+                            <span class="text-slate-900">ORCHESTRATED →</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectSector(key) {
+            currentSector = key;
+            ['agri', 'aqua', 'fish', 'live'].forEach(id => {
+                const btn = document.getElementById(`tab-${id}`);
+                btn.className = (id === key)
+                    ? "sector-tab-active p-5 rounded-2xl border text-left transition-all"
+                    : "sector-tab-inactive p-5 rounded-2xl border text-left transition-all";
+            });
+            renderSector(key);
+        }
+
+        function renderCapabilities() {
+            const lang = currentLang;
+            document.getElementById('cap-grid').innerHTML = capabilities.map((c, idx) => `
+                <button onclick="openCapModal(${idx})" class="exec-card p-6 rounded-2xl text-left flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md">${c.num}</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-slate-900 transition-colors"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">${c.name}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">${c.sub[lang]}</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-100 font-mono text-[11px] font-bold text-cyan-800">
+                        ${lang === 'id' ? 'DETAIL MODUL →' : 'INSPECT MODULE →'}
+                    </div>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openCapModal(idx) {
+            const c = capabilities[idx];
+            const lang = currentLang;
+            document.getElementById('modal-cap-num').textContent = `${c.num} / SHARED CAPABILITY`;
+            document.getElementById('modal-cap-title').textContent = c.name;
+            document.getElementById('modal-cap-subtitle').textContent = c.sub[lang];
+            document.getElementById('modal-cap-desc').textContent = c.desc[lang];
+            const modal = document.getElementById('cap-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCapModal() {
+            const modal = document.getElementById('cap-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            const btnId = document.getElementById('btn-id');
+            const btnEn = document.getElementById('btn-en');
+            if (lang === 'id') {
+                btnId.className = "px-2.5 py-1 text-xs font-bold rounded-md transition-all bg-white text-slate-900 shadow-xs";
+                btnEn.className = "px-2.5 py-1 text-xs font-bold rounded-md transition-all text-slate-500 hover:text-slate-900";
+            } else {
+                btnEn.className = "px-2.5 py-1 text-xs font-bold rounded-md transition-all bg-white text-slate-900 shadow-xs";
+                btnId.className = "px-2.5 py-1 text-xs font-bold rounded-md transition-all text-slate-500 hover:text-slate-900";
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) {
+                    el.textContent = i18n[lang][key];
+                }
+            });
+
+            renderSector(currentSector);
+            renderCapabilities();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function handlePartnerSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            const box = document.getElementById('form-success');
+            box.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSector('agri');
+            renderCapabilities();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
